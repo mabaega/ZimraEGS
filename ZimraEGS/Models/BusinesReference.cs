@@ -28,8 +28,7 @@ namespace ZimraEGS.Models
     public class InvoiceReference
     {
         public string ApprovalStatus { get; set; }
-        public string ReceiptHash { get; set; }
-        public string ReceiptSignature { get; set; }
+        public SubmitReceiptRequest SubmitReceiptRequest { get; set; }
         public SubmitReceiptResponse SubmitReceiptResponse { get; set; }
         public InvoiceReference() { }
 

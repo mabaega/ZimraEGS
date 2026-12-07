@@ -221,7 +221,13 @@ namespace ZimraEGS.Controllers
                         {
                             ApprovalStatus = "REJECTED";
                         }
+
+                        _logger.LogError("Validation Errors: {0}", JsonConvert.SerializeObject(submitReceiptResponse.ValidationErrors));
                     }
+
+
+                    _logger.LogInformation("{0} - {1} - {2} - {3}", model.Api, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown", model.IntegrationType, ApprovalStatus);
+
 
                     // Process Invoice JSON
                     var invoiceJson = model.InvoiceJson;
@@ -235,8 +241,7 @@ namespace ZimraEGS.Controllers
 
                     InvoiceReference invoiceReference = new InvoiceReference();
                     invoiceReference.ApprovalStatus = ApprovalStatus;
-                    invoiceReference.ReceiptHash = model.ReceiptHash;
-                    invoiceReference.ReceiptSignature = model.ReceiptSignature;
+                    invoiceReference.SubmitReceiptRequest = payload;
                     invoiceReference.SubmitReceiptResponse = submitReceiptResponse;
 
                     model.InvoiceReferenceJson = JsonConvert.SerializeObject(invoiceReference, Formatting.Indented);

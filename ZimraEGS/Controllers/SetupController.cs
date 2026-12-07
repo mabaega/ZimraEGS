@@ -317,6 +317,7 @@ namespace ZimraEGS.Controllers
             {
                 throw;
             }
+
             return View("index", viewModel);
         }
     }
